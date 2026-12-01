@@ -65,96 +65,110 @@ const CastleEngine = (() => {
   const MAPS = {
     1: {
       name: 'WING I: THE GLITCH CRYPTS',
-      objective: 'Clear roaming bots & breach the Vector Imp Sanctuary',
-      bossGate: { x: 22, y: 7, bossIdx: 0, title: 'SANCTUARY OF THE VECTOR IMP' },
+      objective: 'Navigate the crypt labyrinth, loot chests & breach the NE Sanctuary',
+      spawn: { x: 1, y: 13 },
+      bossGate: { x: 23, y: 2, bossIdx: 0, title: 'SANCTUARY OF THE VECTOR IMP' },
       tiles: [
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-        [1,3,0,0,0,1,2,0,0,0,1,3,0,0,0,1,2,0,0,0,1,3,0,7,1],
-        [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
-        [1,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-        [1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1],
-        [1,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,5,1],
-        [1,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,5,1],
-        [1,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,5,1],
-        [1,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,5,1],
-        [1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1,1,1,0,0,1,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-        [1,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,1],
-        [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
-        [1,3,0,7,0,1,2,0,0,0,1,3,0,0,0,1,2,0,0,0,1,3,0,0,1],
+        [1,7,0,0,1,2,0,0,0,0,0,0,0,0,0,1,7,0,0,0,1,2,9,5,1],
+        [1,0,1,0,1,0,1,1,1,3,1,1,0,1,0,1,0,1,1,0,1,0,9,5,1],
+        [1,0,1,0,0,0,1,7,0,0,0,1,0,1,0,0,0,1,7,0,0,0,9,1,1],
+        [1,0,1,1,1,0,1,1,1,0,1,1,0,1,1,1,0,1,1,1,1,0,9,0,1],
+        [1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
+        [1,3,1,0,1,2,1,1,1,0,1,0,1,1,0,1,1,1,1,0,1,2,1,0,1],
+        [1,0,1,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,1,0,1],
+        [1,0,1,1,1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1],
+        [1,0,0,0,1,0,0,0,1,7,0,0,0,0,1,2,0,0,0,0,1,0,0,0,1],
+        [1,2,1,0,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,0,1],
+        [1,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,7,0,0,0,0,1,0,1],
+        [1,0,1,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1,0,1],
+        [1,9,9,0,1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,1,0,0,0,1],
+        [1,0,0,0,0,0,1,2,0,0,1,3,0,0,0,0,1,2,0,0,7,0,1,0,1],
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
       ],
       bots: [
-        { id: 1, type: 'slime', x: 6 * 32, y: 3 * 32, dir: 1, range: [5 * 32, 9 * 32], axis: 'x', alive: true, name: 'Glitch Slime' },
-        { id: 2, type: 'drone', x: 12 * 32, y: 12 * 32, dir: 1, range: [10 * 32, 16 * 32], axis: 'x', alive: true, name: 'Bit Drone' },
-        { id: 3, type: 'skeleton', x: 17 * 32, y: 4 * 32, dir: 1, range: [3 * 32, 11 * 32], axis: 'y', alive: true, name: 'Glitch Sentry' },
-        { id: 4, type: 'drone', x: 20 * 32, y: 12 * 32, dir: -1, range: [17 * 32, 23 * 32], axis: 'x', alive: true, name: 'Binary Wisp' }
+        { id: 1, type: 'slime', x: 5 * 32, y: 5 * 32, dir: 1, range: [5 * 32, 9 * 32], axis: 'x', alive: true, name: 'Glitch Slime' },
+        { id: 2, type: 'drone', x: 5 * 32, y: 13 * 32, dir: 1, range: [5 * 32, 9 * 32], axis: 'x', alive: true, name: 'Bit Drone' },
+        { id: 3, type: 'skeleton', x: 11 * 32, y: 5 * 32, dir: 1, range: [5 * 32, 7 * 32], axis: 'y', alive: true, name: 'Glitch Sentry' },
+        { id: 4, type: 'drone', x: 15 * 32, y: 13 * 32, dir: 1, range: [15 * 32, 19 * 32], axis: 'x', alive: true, name: 'Binary Wisp' },
+        { id: 5, type: 'slime', x: 23 * 32, y: 4 * 32, dir: 1, range: [4 * 32, 13 * 32], axis: 'y', alive: true, name: 'Crypt Ooze' }
       ]
     },
     2: {
       name: 'WING II: THE MATRIX FOUNDRY',
-      objective: 'Solve ancient automatons & breach the Matrix Golem Vault',
-      bossGate: { x: 22, y: 7, bossIdx: 1, title: 'VAULT OF THE MATRIX GOLEM' },
+      objective: 'Traverse the foundry maze & reach the SE Matrix Golem Vault',
+      spawn: { x: 1, y: 1 },
+      bossGate: { x: 23, y: 13, bossIdx: 1, title: 'VAULT OF THE MATRIX GOLEM' },
       tiles: [
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-        [1,2,0,7,0,1,3,0,0,0,1,2,0,7,0,1,3,0,0,0,1,2,0,0,1],
-        [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
-        [1,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,1],
-        [1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,1],
-        [1,1,0,0,1,2,1,0,0,0,1,2,1,0,0,0,1,2,1,0,0,1,1,1,1],
-        [1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1],
-        [1,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,5,1],
-        [1,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,5,1],
-        [1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1],
-        [1,1,0,0,1,2,1,0,0,0,1,2,1,0,0,0,1,2,1,0,0,1,1,1,1],
-        [1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,1],
-        [1,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,0,0,0,4,0,1],
-        [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
-        [1,2,0,0,0,1,3,0,0,0,1,2,0,7,0,1,3,0,0,0,1,2,0,7,1],
+        [1,9,9,0,1,7,0,0,1,2,0,0,0,1,0,0,0,0,0,0,1,7,0,0,1],
+        [1,0,1,0,1,1,1,0,1,0,1,1,0,1,0,1,1,1,1,0,1,0,1,0,1],
+        [1,0,1,0,0,0,1,0,0,0,1,7,0,0,0,1,2,0,0,0,0,0,1,0,1],
+        [1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,1,0,1,1,1,1,0,1,0,1],
+        [1,0,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,1],
+        [1,2,1,0,1,1,1,0,1,1,3,1,0,1,1,1,0,1,0,1,1,2,1,0,1],
+        [1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1],
+        [1,0,1,1,1,0,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,0,1,0,1],
+        [1,0,0,0,1,0,1,7,0,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,1],
+        [1,1,1,0,1,0,1,0,0,1,1,1,0,1,0,1,1,1,1,0,1,0,1,0,1],
+        [1,7,0,0,1,0,0,0,1,0,0,0,0,0,0,1,7,0,1,0,0,0,1,0,1],
+        [1,0,1,1,1,1,1,0,1,0,1,1,1,1,0,1,0,0,1,1,1,0,1,1,1],
+        [1,0,0,0,0,2,0,0,1,0,0,0,0,1,0,0,0,1,0,0,9,9,9,5,1],
+        [1,3,0,1,0,0,0,1,1,1,2,1,0,0,0,1,0,0,0,1,9,1,9,5,1],
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
       ],
       bots: [
-        { id: 10, type: 'gargoyle', x: 7 * 32, y: 3 * 32, dir: 1, range: [4 * 32, 10 * 32], axis: 'x', alive: true, name: 'Logic Gargoyle' },
-        { id: 11, type: 'automaton', x: 14 * 32, y: 11 * 32, dir: 1, range: [11 * 32, 17 * 32], axis: 'x', alive: true, name: 'Matrix Automaton' },
-        { id: 12, type: 'skeleton', x: 18 * 32, y: 4 * 32, dir: 1, range: [3 * 32, 12 * 32], axis: 'y', alive: true, name: 'Code Draugr' },
-        { id: 13, type: 'gargoyle', x: 21 * 32, y: 12 * 32, dir: -1, range: [18 * 32, 23 * 32], axis: 'x', alive: true, name: 'Runic Sentinel' }
+        { id: 10, type: 'gargoyle', x: 3 * 32, y: 7 * 32, dir: 1, range: [3 * 32, 10 * 32], axis: 'x', alive: true, name: 'Logic Gargoyle' },
+        { id: 11, type: 'automaton', x: 14 * 32, y: 1 * 32, dir: 1, range: [14 * 32, 19 * 32], axis: 'x', alive: true, name: 'Matrix Automaton' },
+        { id: 12, type: 'skeleton', x: 12 * 32, y: 5 * 32, dir: 1, range: [5 * 32, 9 * 32], axis: 'y', alive: true, name: 'Code Draugr' },
+        { id: 13, type: 'gargoyle', x: 14 * 32, y: 9 * 32, dir: 1, range: [14 * 32, 19 * 32], axis: 'x', alive: true, name: 'Runic Sentinel' },
+        { id: 14, type: 'automaton', x: 23 * 32, y: 1 * 32, dir: 1, range: [1 * 32, 11 * 32], axis: 'y', alive: true, name: 'Foundry Warden' }
       ]
     },
     3: {
       name: 'WING III: THE DRAGON THRONE KEEP',
-      objective: 'Ascend to the High Throne & slay the Derivative Dragon',
-      bossGate: { x: 22, y: 7, bossIdx: 2, title: 'HIGH THRONE OF THE DERIVATIVE DRAGON' },
+      objective: 'Conquer the concentric keep maze to reach the Center Dragon Throne',
+      spawn: { x: 1, y: 7 },
+      bossGate: { x: 12, y: 7, bossIdx: 2, title: 'HIGH THRONE OF THE DERIVATIVE DRAGON' },
       tiles: [
-        [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-        [1,3,2,0,0,1,3,2,0,0,1,3,2,0,7,1,3,2,0,0,1,3,2,0,1],
-        [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
-        [1,0,4,0,4,0,0,4,0,4,0,0,4,0,4,0,0,4,0,4,0,0,4,0,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-        [1,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1],
-        [1,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,5,1],
-        [1,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,5,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1],
-        [1,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,1],
-        [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-        [1,0,4,0,4,0,0,4,0,4,0,0,4,0,4,0,0,4,0,4,0,0,4,0,1],
-        [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,1],
-        [1,3,2,0,7,1,3,2,0,0,1,3,2,0,0,1,3,2,0,7,1,3,2,0,1],
+        [1,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,2,1,1,1,1,1,1,1,1],
+        [1,7,0,0,0,1,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,7,1],
+        [1,0,1,1,0,1,0,1,1,1,0,1,1,1,1,1,0,1,1,0,1,1,1,0,1],
+        [1,0,1,7,0,0,0,1,7,0,0,0,0,0,0,1,0,0,0,0,1,3,0,0,1],
+        [1,0,1,1,1,1,0,1,1,2,1,1,1,1,1,1,1,1,0,1,1,1,1,0,1],
+        [1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,1],
+        [1,2,1,0,1,0,1,1,1,3,1,1,1,1,1,2,1,1,1,0,1,0,1,0,1],
+        [1,9,1,0,0,0,1,0,0,0,0,9,5,9,0,0,0,0,1,0,1,0,0,0,1],
+        [1,0,1,1,1,0,1,0,1,2,1,1,9,1,1,3,1,0,1,0,1,1,1,0,1],
+        [1,0,0,0,1,0,0,0,1,0,0,0,9,0,0,0,1,0,0,0,0,0,1,0,1],
+        [1,0,1,0,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1],
+        [1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,7,0,0,1,0,1],
+        [1,0,1,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1],
+        [1,0,0,0,1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1],
+        [1,7,1,0,0,0,1,3,0,0,0,0,1,0,0,0,1,2,0,1,0,0,0,7,1],
         [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
       ],
       bots: [
-        { id: 20, type: 'wyrmling', x: 6 * 32, y: 4 * 32, dir: 1, range: [4 * 32, 10 * 32], axis: 'x', alive: true, name: 'Plasma Wyrmling' },
-        { id: 21, type: 'knight', x: 13 * 32, y: 11 * 32, dir: 1, range: [10 * 32, 16 * 32], axis: 'x', alive: true, name: 'Draugr Arithmancer' },
-        { id: 22, type: 'wyrmling', x: 18 * 32, y: 4 * 32, dir: 1, range: [3 * 32, 11 * 32], axis: 'y', alive: true, name: 'Infernal Sprite' },
-        { id: 23, type: 'knight', x: 20 * 32, y: 12 * 32, dir: -1, range: [17 * 32, 23 * 32], axis: 'x', alive: true, name: 'High Dread Knight' }
+        { id: 20, type: 'wyrmling', x: 5 * 32, y: 5 * 32, dir: 1, range: [5 * 32, 10 * 32], axis: 'x', alive: true, name: 'Plasma Wyrmling' },
+        { id: 21, type: 'knight', x: 14 * 32, y: 5 * 32, dir: 1, range: [14 * 32, 21 * 32], axis: 'x', alive: true, name: 'Draugr Arithmancer' },
+        { id: 22, type: 'wyrmling', x: 23 * 32, y: 3 * 32, dir: 1, range: [3 * 32, 13 * 32], axis: 'y', alive: true, name: 'Infernal Sprite' },
+        { id: 23, type: 'knight', x: 7 * 32, y: 11 * 32, dir: 1, range: [7 * 32, 17 * 32], axis: 'x', alive: true, name: 'High Dread Knight' },
+        { id: 24, type: 'knight', x: 15 * 32, y: 13 * 32, dir: 1, range: [15 * 32, 23 * 32], axis: 'x', alive: true, name: 'Throne Guard' }
       ]
     }
   };
 
-  let currentMap = MAPS[1];
+  let currentMap = null;
 
   let controlsBound = false;
+
+  function cloneMap(template) {
+    return {
+      ...template,
+      tiles: template.tiles.map(row => [...row]),
+      bots: template.bots ? template.bots.map(bot => ({ ...bot })) : []
+    };
+  }
 
   function init(canvasElement) {
     canvas = canvasElement;
@@ -173,9 +187,10 @@ const CastleEngine = (() => {
 
   function loadWing(wingIdx) {
     currentWing = wingIdx;
-    currentMap = MAPS[wingIdx] || MAPS[1];
-    player.x = 2.5 * TILE_SIZE;
-    player.y = 7.5 * TILE_SIZE;
+    currentMap = cloneMap(MAPS[wingIdx] || MAPS[1]);
+    const sp = currentMap.spawn || { x: 1, y: 13 };
+    player.x = sp.x * TILE_SIZE + Math.floor((TILE_SIZE - player.width) / 2);
+    player.y = sp.y * TILE_SIZE + Math.floor((TILE_SIZE - player.height) / 2);
     player.dir = 'right';
     activeSnipe = null;
     activeChest = null;
@@ -237,15 +252,14 @@ const CastleEngine = (() => {
   }
 
   function handleActionPress() {
-    // Check if player is facing a chest
-    const targetTile = getFacingTile();
+    const targetTile = getInteractableTile();
     if (targetTile && targetTile.val === 7) {
       // Open chest puzzle
       triggerChestPuzzle(targetTile.tx, targetTile.ty);
       return;
     }
 
-    // Check if player is facing Boss Chamber Door
+    // Check if player is facing or next to Boss Chamber Door
     if (targetTile && (targetTile.val === 5 || targetTile.val === 6)) {
       triggerBossDoorEntry();
       return;
@@ -265,6 +279,33 @@ const CastleEngine = (() => {
       return { tx, ty, val: currentMap.tiles[ty][tx] };
     }
     return null;
+  }
+
+  function isInteractableVal(val) {
+    return val === 7 || val === 5 || val === 6;
+  }
+
+  function getInteractableTile() {
+    const facing = getFacingTile();
+    if (facing && isInteractableVal(facing.val)) {
+      return facing;
+    }
+
+    // Fallback: check orthogonal tiles adjacent to player center for smooth maze corner interaction
+    const cx = Math.floor((player.x + player.width / 2) / TILE_SIZE);
+    const cy = Math.floor((player.y + player.height / 2) / TILE_SIZE);
+    const dirs = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+    for (const [dx, dy] of dirs) {
+      const tx = cx + dx;
+      const ty = cy + dy;
+      if (tx >= 0 && tx < COLS && ty >= 0 && ty < ROWS) {
+        const val = currentMap.tiles[ty][tx];
+        if (isInteractableVal(val)) {
+          return { tx, ty, val };
+        }
+      }
+    }
+    return facing;
   }
 
   function isSolid(x, y) {
@@ -398,14 +439,14 @@ const CastleEngine = (() => {
   }
 
   function checkProximityPrompts() {
-    const facing = getFacingTile();
+    const target = getInteractableTile();
     const promptEl = document.getElementById('castle-action-prompt');
     if (!promptEl) return;
 
-    if (facing && facing.val === 7) {
+    if (target && target.val === 7) {
       promptEl.innerHTML = `<span>💎 PRESS [E] / TAP TO PICK ANCIENT CHEST</span>`;
       promptEl.style.display = 'block';
-    } else if (facing && (facing.val === 5 || facing.val === 6)) {
+    } else if (target && (target.val === 5 || target.val === 6)) {
       promptEl.innerHTML = `<span>⚔️ PRESS [SPACE] / TAP TO ENTER ${currentMap.bossGate.title}</span>`;
       promptEl.style.display = 'block';
     } else {
@@ -547,23 +588,39 @@ const CastleEngine = (() => {
     }
   }
 
+  function getSnipeBubbleLayout(bot, optionCount) {
+    const viewW = CANVAS_WIDTH / ZOOM;
+    const viewH = CANVAS_HEIGHT / ZOOM;
+    const boxW = 190;
+    const boxH = 68;
+    const optWidth = 50;
+    const optHeight = 22;
+    const gap = 6;
+
+    const rawBoxX = (bot.x + 16) - boxW / 2;
+    const rawBoxY = (bot.y - 58);
+
+    const boxX = Math.max(camera.x + 6, Math.min(camera.x + viewW - boxW - 6, rawBoxX));
+    const boxY = Math.max(camera.y + 6, Math.min(camera.y + viewH - boxH - 6, rawBoxY));
+    const centerX = boxX + boxW / 2;
+    const totalOptsW = optionCount * optWidth + Math.max(0, optionCount - 1) * gap;
+    const startX = centerX - totalOptsW / 2;
+    const optY = boxY + 38;
+
+    return { boxX, boxY, boxW, boxH, centerX, optWidth, optHeight, gap, startX, optY };
+  }
+
   function handleCanvasClick(x, y) {
     // Check click on Snipe Option Bubbles (World space with camera zoom)
     if (activeSnipe) {
       const worldX = x / ZOOM + camera.x;
       const worldY = y / ZOOM + camera.y;
-
-      const bx = activeSnipe.bot.x + 16;
-      const by = activeSnipe.bot.y - 48;
-      const boxY = by - 10;
-      const optWidth = 50;
-      const optHeight = 22;
-      const startX = bx - (activeSnipe.options.length * (optWidth + 6)) / 2;
+      const layout = getSnipeBubbleLayout(activeSnipe.bot, activeSnipe.options.length);
 
       for (let i = 0; i < activeSnipe.options.length; i++) {
-        const ox = startX + i * (optWidth + 6);
-        const oy = boxY + 38;
-        if (worldX >= ox && worldX <= ox + optWidth && worldY >= oy && worldY <= oy + optHeight) {
+        const ox = layout.startX + i * (layout.optWidth + layout.gap);
+        const oy = layout.optY;
+        if (worldX >= ox && worldX <= ox + layout.optWidth && worldY >= oy && worldY <= oy + layout.optHeight) {
           selectSnipeOption(i);
           return;
         }
@@ -652,14 +709,33 @@ const CastleEngine = (() => {
             ctx.fillRect(x + 4, y + 6, 8, 4);
           }
         } else if (tile === 9) {
-          // Royal Carpet Path
+          // Royal Carpet Path (neighbor-aware for maze turns & vertical corridors)
           ctx.fillStyle = '#181b26';
           ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-          ctx.fillStyle = '#7f1d1d'; // Deep red
-          ctx.fillRect(x, y + 2, TILE_SIZE, TILE_SIZE - 4);
-          ctx.fillStyle = '#f9e60b'; // Gold trim
-          ctx.fillRect(x, y + 2, TILE_SIZE, 2);
-          ctx.fillRect(x, y + TILE_SIZE - 4, TILE_SIZE, 2);
+
+          const isCarpetLink = (rr, cc) => {
+            if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) return false;
+            const v = currentMap.tiles[rr][cc];
+            return v === 9 || v === 5 || v === 6;
+          };
+          const up = isCarpetLink(r - 1, c);
+          const down = isCarpetLink(r + 1, c);
+          const left = isCarpetLink(r, c - 1);
+          const right = isCarpetLink(r, c + 1);
+
+          const padTop = up ? 0 : 3;
+          const padBottom = down ? 0 : 3;
+          const padLeft = left ? 0 : 3;
+          const padRight = right ? 0 : 3;
+
+          ctx.fillStyle = '#7f1d1d'; // Deep crimson carpet
+          ctx.fillRect(x + padLeft, y + padTop, TILE_SIZE - padLeft - padRight, TILE_SIZE - padTop - padBottom);
+
+          ctx.fillStyle = '#f9e60b'; // Gold trim along outer carpet edges
+          if (!up) ctx.fillRect(x + padLeft, y + padTop, TILE_SIZE - padLeft - padRight, 2);
+          if (!down) ctx.fillRect(x + padLeft, y + TILE_SIZE - padBottom - 2, TILE_SIZE - padLeft - padRight, 2);
+          if (!left) ctx.fillRect(x + padLeft, y + padTop, 2, TILE_SIZE - padTop - padBottom);
+          if (!right) ctx.fillRect(x + TILE_SIZE - padRight - 2, y + padTop, 2, TILE_SIZE - padTop - padBottom);
         } else if (tile === 1) {
           // Castle Stone Wall
           ctx.fillStyle = '#262d3d';
@@ -853,19 +929,13 @@ const CastleEngine = (() => {
 
   // IN-WORLD FAST MATH SNIPE BUBBLE
   function renderSnipeBubble() {
-    const bot = activeSnipe.bot;
-    const bx = bot.x + 16;
-    const by = bot.y - 48;
+    const layout = getSnipeBubbleLayout(activeSnipe.bot, activeSnipe.options.length);
+    const { boxX, boxY, boxW, boxH, centerX, optWidth, optHeight, gap, startX, optY } = layout;
 
     // Background bubble box
     ctx.fillStyle = 'rgba(10, 12, 16, 0.95)';
     ctx.strokeStyle = '#f9e60b';
     ctx.lineWidth = 2;
-
-    const boxW = 190;
-    const boxH = 68;
-    const boxX = bx - boxW / 2;
-    const boxY = by - 10;
 
     ctx.fillRect(boxX, boxY, boxW, boxH);
     ctx.strokeRect(boxX, boxY, boxW, boxH);
@@ -874,7 +944,7 @@ const CastleEngine = (() => {
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 13px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(`⚡ ${activeSnipe.question}`, bx, boxY + 20);
+    ctx.fillText(`⚡ ${activeSnipe.question}`, centerX, boxY + 20);
 
     // Timer Bar
     const timerPct = activeSnipe.timeRemaining / activeSnipe.maxTime;
@@ -884,13 +954,9 @@ const CastleEngine = (() => {
     ctx.fillRect(boxX + 12, boxY + 26, (boxW - 24) * timerPct, 6);
 
     // 3 Option Buttons
-    const optWidth = 50;
-    const optHeight = 22;
-    const startX = bx - (activeSnipe.options.length * (optWidth + 6)) / 2;
-
     activeSnipe.options.forEach((opt, idx) => {
-      const ox = startX + idx * (optWidth + 6);
-      const oy = boxY + 38;
+      const ox = startX + idx * (optWidth + gap);
+      const oy = optY;
 
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(ox, oy, optWidth, optHeight);
@@ -917,8 +983,8 @@ const CastleEngine = (() => {
     ctx.strokeStyle = '#f9e60b';
     ctx.lineWidth = 3;
     ctx.fillStyle = '#12151f';
-    ctx.fillRect(cx - 150, cy - 80, 300, 190);
-    ctx.strokeRect(cx - 150, cy - 80, 300, 190);
+    ctx.fillRect(cx - 155, cy - 82, 310, 195);
+    ctx.strokeRect(cx - 155, cy - 82, 310, 195);
 
     ctx.fillStyle = '#f9e60b';
     ctx.font = 'bold 12px monospace';
@@ -926,8 +992,11 @@ const CastleEngine = (() => {
     ctx.fillText('💎 ANCIENT CYBER CHEST LOCK', cx, cy - 55);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '11px monospace';
-    ctx.fillText(activeChest.question, cx, cy - 25);
+    ctx.font = 'bold 11px monospace';
+    const lines = String(activeChest.question).split('\n');
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, cx, cy - 30 + idx * 18);
+    });
 
     // 4 Option Buttons
     activeChest.options.forEach((opt, idx) => {
